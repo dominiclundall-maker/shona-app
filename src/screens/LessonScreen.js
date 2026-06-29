@@ -25,6 +25,7 @@ export default function LessonScreen({ route, navigation }) {
   const words = lesson.words;
   const progress = (currentIndex + 1) / words.length;
   const currentWord = words[currentIndex];
+  const isLastWord = currentIndex === words.length - 1;
 
   function handleGotIt() {
     if (!state.wordProgress[currentWord.id]) {
@@ -72,6 +73,37 @@ export default function LessonScreen({ route, navigation }) {
         <VocabCard word={currentWord} />
       </ScrollView>
 
+      {/* Navigation Arrows */}
+      <View style={styles.navRow}>
+        <TouchableOpacity
+          style={[styles.navBtn, currentIndex === 0 && styles.navBtnDisabled]}
+          onPress={() => setCurrentIndex(currentIndex - 1)}
+          disabled={currentIndex === 0}
+          activeOpacity={0.7}
+        >
+          <MaterialCommunityIcons
+            name="chevron-left"
+            size={28}
+            color={currentIndex === 0 ? colors.disabled : colors.textSecondary}
+          />
+        </TouchableOpacity>
+        <Text style={styles.navCounter}>
+          {currentIndex + 1} of {words.length}
+        </Text>
+        <TouchableOpacity
+          style={[styles.navBtn, currentIndex === words.length - 1 && styles.navBtnDisabled]}
+          onPress={() => setCurrentIndex(currentIndex + 1)}
+          disabled={currentIndex === words.length - 1}
+          activeOpacity={0.7}
+        >
+          <MaterialCommunityIcons
+            name="chevron-right"
+            size={28}
+            color={currentIndex === words.length - 1 ? colors.disabled : colors.textSecondary}
+          />
+        </TouchableOpacity>
+      </View>
+
       {/* Action Buttons */}
       <View style={styles.actions}>
         <TouchableOpacity
@@ -87,8 +119,14 @@ export default function LessonScreen({ route, navigation }) {
           onPress={handleGotIt}
           activeOpacity={0.7}
         >
-          <MaterialCommunityIcons name="check" size={20} color={colors.textLight} />
-          <Text style={styles.gotItText}>Got It</Text>
+          <MaterialCommunityIcons
+            name={isLastWord ? 'arrow-right-circle' : 'check'}
+            size={20}
+            color={colors.textLight}
+          />
+          <Text style={styles.gotItText}>
+            {isLastWord ? 'Start Quiz' : 'Got It'}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -133,6 +171,37 @@ const styles = StyleSheet.create({
   cardContent: {
     flexGrow: 1,
     justifyContent: 'center',
+  },
+  navRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 4,
+    gap: 16,
+  },
+  navBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.surface,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  navBtnDisabled: {
+    opacity: 0.4,
+    shadowOpacity: 0,
+    elevation: 0,
+  },
+  navCounter: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.textSecondary,
   },
   actions: {
     flexDirection: 'row',
