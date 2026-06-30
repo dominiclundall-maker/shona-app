@@ -64,13 +64,16 @@ function checkAchievements(state) {
   if (wordsLearned >= 50 && !earned.has('words_50')) newAchievements.push('words_50');
   if (wordsLearned >= 100 && !earned.has('words_100')) newAchievements.push('words_100');
   if (wordsLearned >= 150 && !earned.has('words_150')) newAchievements.push('words_150');
+  if (wordsLearned >= 200 && !earned.has('words_200')) newAchievements.push('words_200');
+  if (wordsLearned >= 250 && !earned.has('words_250')) newAchievements.push('words_250');
+  if (wordsLearned >= 300 && !earned.has('words_300')) newAchievements.push('words_300');
 
   // Perfect quiz
   const hasPerf = Object.values(state.quizScores).some(s => s === 100);
   if (hasPerf && !earned.has('perfect_quiz')) newAchievements.push('perfect_quiz');
 
   // All lessons
-  if (state.completedLessons.length >= 10 && !earned.has('all_lessons')) {
+  if (state.completedLessons.length >= 15 && !earned.has('all_lessons')) {
     newAchievements.push('all_lessons');
   }
 

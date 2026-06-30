@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useAppContext } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
 import { clearState } from '../utils/storage';
 import colors from '../theme/colors';
 
 export default function SettingsScreen({ navigation }) {
   const { state, dispatch } = useAppContext();
+  const { state: authState, signOut } = useAuth();
   const goalOptions = [1, 3, 5];
 
   function handleSetGoal(goal) {
@@ -33,6 +35,19 @@ export default function SettingsScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
+      {/* Account */}
+      <Text style={styles.sectionTitle}>Account</Text>
+      <View style={styles.accountCard}>
+        <MaterialCommunityIcons name="account-circle" size={24} color={colors.primary} />
+        <Text style={styles.accountEmail} numberOfLines={1}>
+          {authState.user?.email}
+        </Text>
+      </View>
+      <TouchableOpacity style={styles.signOutBtn} onPress={signOut} activeOpacity={0.7}>
+        <MaterialCommunityIcons name="logout" size={22} color={colors.primary} />
+        <Text style={styles.signOutText}>Sign Out</Text>
+      </TouchableOpacity>
+
       {/* Daily Goal */}
       <Text style={styles.sectionTitle}>Daily Lesson Goal</Text>
       <View style={styles.goalRow}>
@@ -83,6 +98,38 @@ const styles = StyleSheet.create({
     color: colors.text,
     marginBottom: 12,
     marginTop: 8,
+  },
+  accountCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: colors.surface,
+    padding: 16,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: 12,
+  },
+  accountEmail: {
+    fontSize: 15,
+    color: colors.text,
+    flex: 1,
+  },
+  signOutBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: colors.surface,
+    padding: 16,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: 32,
+  },
+  signOutText: {
+    fontSize: 16,
+    color: colors.primary,
+    fontWeight: '600',
   },
   goalRow: {
     flexDirection: 'row',
